@@ -196,10 +196,9 @@ node scripts/convert-commands.js --source /path/to/conductor --output /path/to/o
 
 ## Documentation
 
-- **[USAGE.md](USAGE.md)** - Detailed command reference and workflows
-- **[UPDATE.md](UPDATE.md)** - How to update when extension changes
-- **[SUMMARY.md](SUMMARY.md)** - Implementation summary
-- **[docs/development/archive/](docs/development/archive/)** - Development planning documents
+- **[DETAILED-USAGE.md](DETAILED-USAGE.md)** - Comprehensive command reference, workflows, best practices, and troubleshooting guide
+- **[HOW-TO-UPDATE.md](HOW-TO-UPDATE.md)** - Step-by-step instructions for updating when the Conductor extension changes
+- **[Development Archive](docs/development/archive/)** - Planning documents, architectural analysis, comparison notes, and implementation progress
 
 ## Development
 
