@@ -1,0 +1,22 @@
+{
+  "name": "pi-conductor",
+  "version": "1.0.0",
+  "description": "Converts Gemini CLI Conductor extension to Pi skills and commands",
+  "main": "scripts/convert-commands.js",
+  "scripts": {
+    "convert": "node scripts/convert-commands.js",
+    "convert:dry": "node scripts/convert-commands.js --dry-run",
+    "test": "node scripts/convert-commands.js --dry-run"
+  },
+  "keywords": [
+    "pi",
+    "conductor",
+    "cli",
+    "extension"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
