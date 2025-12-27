@@ -6,7 +6,15 @@
   "scripts": {
     "convert": "node scripts/convert-commands.js",
     "convert:dry": "node scripts/convert-commands.js --dry-run",
-    "test": "node scripts/convert-commands.js --dry-run"
+    "test": "node scripts/convert-commands.js --dry-run",
+    "update": "node scripts/update.js",
+    "update:dry": "node scripts/update.js --dry-run",
+    "update:check": "node scripts/update.js --check-only",
+    "update:force": "node scripts/update.js --force",
+    "rollback": "node scripts/rollback.js",
+    "rollback:list": "node scripts/rollback.js --list",
+    "changelog": "node scripts/changelog.js --show",
+    "changelog:generate": "node scripts/changelog.js"
   },
   "keywords": [
     "pi",

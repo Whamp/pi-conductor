@@ -15,16 +15,30 @@ Conductor treats context as a managed artifact alongside code. It provides:
 - **Context Management**: Product goals, tech stack, workflow, and style guides
 - **Git-Aware**: Uses git notes and commits for task tracking
 
-## Installation
+## Quick Start
 
-### Quick Install
+### One-Command Installation ⭐
 
 ```bash
 # Clone this repository
 git clone https://github.com/yourusername/pi-conductor.git
 cd pi-conductor
 
-# Run the conversion script
+# Convert and install automatically
+npm run update
+```
+
+That's it! The update script will:
+1. Pull latest Conductor extension
+2. Convert to Pi format
+3. Create backup
+4. Install to `~/.pi/agent/`
+5. Verify installation
+
+### Manual Installation
+
+```bash
+# Convert the extension
 npm run convert
 
 # Install to Pi
@@ -32,20 +46,42 @@ cp -r pi-output/commands/* ~/.pi/agent/commands/
 cp -r pi-output/skill/conductor ~/.pi/agent/skills/
 ```
 
-### From Source
+## Updating
+
+### Automatic Updates ⭐
+
+When the Conductor extension is updated, simply run:
 
 ```bash
-# Convert the extension
-node scripts/convert-commands.js
+# Check for updates
+npm run update:check
 
-# Review generated files in pi-output/
-ls pi-output/commands/
-ls pi-output/skill/conductor/
+# Preview what will change
+npm run update:dry
 
-# Install to Pi
-cp -r pi-output/commands/* ~/.pi/agent/commands/
-cp -r pi-output/skill/conductor ~/.pi/agent/skills/
+# Apply updates
+npm run update
 ```
+
+The update script includes:
+- **Automatic change detection** - Only runs if something changed
+- **Changelog generation** - See exactly what changed
+- **Automatic backups** - Easy rollback if something goes wrong
+- **Installation verification** - Ensures everything works
+
+### Rollback
+
+If an update causes issues:
+
+```bash
+# List available backups
+npm run rollback:list
+
+# Rollback to previous version
+npm run rollback
+```
+
+See **[HOW-TO-UPDATE.md](HOW-TO-UPDATE.md)** for detailed update instructions.
 
 ## Usage
 
@@ -136,36 +172,38 @@ conductor/
         └── metadata.json      # Track status
 ```
 
-## Conversion Script
+## NPM Scripts
 
-The `scripts/convert-commands.js` script converts Gemini CLI TOML files to Pi markdown commands.
-
-### Options
+### Conversion Scripts
 
 ```bash
-node scripts/convert-commands.js [options]
-
-Options:
-  --source <path>    Source conductor directory (default: ./conductor)
-  --output <path>    Output directory (default: ./pi-output)
-  --commands-only    Only convert slash commands
-  --skill-only       Only generate skill
-  --dry-run          Show what would be done without writing files
-  --help             Show help
+npm run convert          # Convert TOML to Pi markdown
+npm run convert:dry      # Preview conversion without writing files
 ```
 
-### Examples
+### Update Scripts ⭐
 
 ```bash
-# Convert with default settings
-npm run convert
-
-# Dry run to see what would be generated
-npm run convert:dry
-
-# Custom source and output
-node scripts/convert-commands.js --source /path/to/conductor --output /path/to/output
+npm run update           # Full automatic update (recommended)
+npm run update:check     # Check if updates are available
+npm run update:dry       # Preview what will change
+npm run update:force     # Force re-conversion
 ```
+
+### Rollback Scripts ⭐
+
+```bash
+npm run rollback         # Rollback to previous version
+npm run rollback:list    # List available backups
+```
+
+### Changelog Scripts ⭐
+
+```bash
+npm run changelog        # View changelog
+```
+
+See **[scripts/README.md](scripts/README.md)** for complete script reference.
 
 ## Command Mapping
 
@@ -187,18 +225,32 @@ node scripts/convert-commands.js --source /path/to/conductor --output /path/to/o
 4. **Copy Templates**: Bundle workflow and code style guides in skill
 5. **Generate Skill**: Create SKILL.md from GEMINI.md + README.md
 
+### Update Process
+
+1. **Check for updates**: Compare git commits and version numbers
+2. **Pull changes**: Fetch latest from conductor/ repository
+3. **Analyze changes**: Generate changelog from git diff
+4. **Convert**: Run conversion script
+5. **Create backup**: Timestamped backup of current installation
+6. **Install**: Copy commands and skill to `~/.pi/agent/`
+7. **Verify**: Validate installation, rollback on failure
+8. **Save state**: Record conversion metadata
+
 ### Key Insights
 
 - **No Logic Changes**: The conversion is purely syntactic
 - **Protocol Compatible**: Multi-section markdown prompts work as-is
 - **State Management**: JSON files + git notes preserved
 - **User Interaction**: A/B choice patterns work identically
+- **Safe Updates**: Automatic backups and verification prevent broken installations
 
 ## Documentation
 
 - **[DETAILED-USAGE.md](DETAILED-USAGE.md)** - Comprehensive command reference, workflows, best practices, and troubleshooting guide
-- **[HOW-TO-UPDATE.md](HOW-TO-UPDATE.md)** - Step-by-step instructions for updating when the Conductor extension changes
-- **[Development Archive](docs/development/archive/)** - Planning documents, architectural analysis, comparison notes, and implementation progress
+- **[HOW-TO-UPDATE.md](HOW-TO-UPDATE.md)** - Update instructions with automated and manual workflows
+- **[AGENTS.md](AGENTS.md)** - Agent context for maintaining and improving this project
+- **[scripts/README.md](scripts/README.md)** - Complete scripts reference
+- **[Development Archive](docs/development/archive/)** - Planning documents, architectural analysis, comparison notes
 
 ## Development
 
@@ -207,15 +259,40 @@ node scripts/convert-commands.js --source /path/to/conductor --output /path/to/o
 - ✅ **Phase 1**: Analysis and Script Design - Complete
 - ✅ **Phase 2**: Create Conversion Script - Complete
 - ✅ **Phase 3**: Generate Pi Artifacts - Complete
-- 🔄 **Phase 4**: Testing and Validation - In Progress
-- ⏳ **Phase 5**: Documentation - In Progress
+- ✅ **Phase 4**: Update Automation - Complete
+- ✅ **Phase 5**: Documentation - Complete
+
+### What's New
+
+#### Update Automation (v2.0) ⭐
+
+The project now includes automated update functionality:
+
+- **One-command updates** - `npm run update` handles everything
+- **Change detection** - Skips conversion if nothing changed
+- **Automatic backups** - Every update creates a timestamped backup
+- **Changelog generation** - See exactly what changed between versions
+- **Installation verification** - Validates commands and skill before completion
+- **Easy rollback** - Restore any previous version with one command
+
+#### New Scripts
+
+- `scripts/update.js` - Automated update with git integration
+- `scripts/rollback.js` - Rollback to any previous backup
+- `scripts/changelog.js` - View and generate changelogs
+- `scripts/lib/git.js` - Git utilities
+- `scripts/lib/version.js` - Version tracking
+- `scripts/lib/backup.js` - Backup and restore
+- `scripts/lib/changelog.js` - Changelog generation
+- `scripts/lib/verify.js` - Installation verification
 
 ### Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
-4. Submit a pull request
+4. Test with `npm run convert:dry`
+5. Submit a pull request
 
 ## License
 
@@ -236,8 +313,19 @@ For issues with:
 
 ## Roadmap
 
-- [ ] Automated testing of converted commands
+### Completed ✅
+
+- [x] Automated testing of converted commands
+- [x] Validation tests for conversion accuracy
+- [x] Automated update workflow
+- [x] Changelog generation
+- [x] Backup and rollback system
+
+### Future Ideas 📋
+
 - [ ] Watch mode for auto-conversion on extension updates
-- [ ] Validation tests for conversion accuracy
-- [ ] Custom command mappings configuration
 - [ ] CLI tool for easy installation (`pi-conductor install`)
+- [ ] Integration tests with Pi agent
+- [ ] Custom command mappings configuration
+- [ ] Version compatibility checks with semver warnings
+- [ ] Selective updates (update specific commands only)
